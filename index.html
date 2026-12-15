@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trading Dashboard</title>
+
+<!-- Home-screen icon and name (iPhone / iPad) -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Trading">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Home-screen icon and name (Android) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0E0E10">
+<!-- Browser tab icon -->
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { background: #0E0E10; color: #ECE5D3; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+         text-align: center; padding: 24px; box-sizing: border-box; }
+  img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+  h1 { margin: 0; font-size: 1.5rem; font-weight: 800; color: #FFFFFF; }
+  p { margin: 0; color: #BDB4A0; font-size: .95rem; max-width: 22rem; line-height: 1.45; }
+  a.btn { display: inline-block; margin-top: 6px; padding: 12px 26px; border-radius: 12px; background: #C9A24E;
+          color: #111111; font-weight: 800; text-decoration: none; font-size: 1.05rem; }
+  .tip { font-size: .85rem; color: #8A8272; }
+  .tip b { color: #D2B26A; }
+  #warn { display: none; color: #FF8A80; }
+</style>
+</head>
+<body>
+  <img src="icon-512.png" alt="">
+  <h1>Trading Dashboard</h1>
+  <p id="msg">Opening…</p>
+  <a class="btn" id="go" href="#">Open the dashboard</a>
+  <p id="warn">The app address isn't set yet: edit <code>APP_URL</code> in index.html.</p>
+  <p class="tip" id="tip">To put this on your home screen:<br>
+     iPhone: Safari → <b>Share</b> → <b>Add to Home Screen</b>.<br>
+     Android: Chrome → <b>⋮</b> → <b>Add to Home screen</b>.</p>
+
+<script>
+  // ↓↓↓ The only line to change: your Streamlit app's address ↓↓↓
+  const APP_URL = "https://btt-trading.streamlit.app/";
+
+  const go = document.getElementById("go");
+  const ready = /^https:\/\/.+/.test(APP_URL) && !APP_URL.includes("YOUR-APP");
+  go.href = ready ? APP_URL : "#";
+  const fromHome = window.navigator.standalone === true ||
+                   window.matchMedia("(display-mode: standalone)").matches;
+  if (!ready) {
+    document.getElementById("msg").textContent = "Not set up yet.";
+    document.getElementById("warn").style.display = "block";
+  } else if (fromHome) {
+    // Opened from the home-screen icon: go straight to the app.
+    document.getElementById("tip").style.display = "none";
+    location.replace(APP_URL);
+  } else {
+    // Opened in the browser: stay here so it can be added to the home screen.
+    document.getElementById("msg").textContent = "Add this page to your home screen, then tap the icon to open the app.";
+  }
+</script>
+</body>
+</html>
